@@ -1,9 +1,7 @@
 import { Link } from "react-router-dom";
 import { FileText } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
-
-const LINKEDIN_URL = "https://www.linkedin.com/in/muhammad-khalid-hussain-384752202/";
-const GITHUB_PROFILE_URL = "https://github.com/mkhalidh/";
+import { LINKEDIN_URL, GITHUB_PROFILE_URL } from "../lib/author";
 
 const columns = [
   {
@@ -19,6 +17,7 @@ const columns = [
     title: "Resources",
     links: [
       { label: "Career blog", to: "/blog" },
+      { label: "About", to: "/about" },
       { label: "Resume examples", to: "/#examples" },
       {
         label: "Cover letter tips",
@@ -41,9 +40,8 @@ const columns = [
   {
     title: "Legal",
     links: [
-      { label: "Privacy policy", to: "/#" },
-      { label: "Terms of service", to: "/#" },
-      { label: "Cookie policy", to: "/#" },
+      { label: "Privacy policy", to: "/privacy" },
+      { label: "Terms of service", to: "/terms" },
     ],
   },
 ];

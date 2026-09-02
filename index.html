@@ -24,17 +24,9 @@
     <meta name="twitter:description" content="Build a polished, ATS-friendly resume in minutes with 9 free templates, live preview, and one-click PDF export. No sign-up required." />
     <meta name="twitter:image" content="https://resume-builder-mkhalidh.vercel.app/og-image.png" />
 
-    <!-- Google Analytics (GA4) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZQ95L5LNJ7"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag("js", new Date());
-      // send_page_view is off here because this is a client-routed SPA —
-      // src/App.jsx sends a page_view on every route change instead, so a
-      // single-page visit that browses to 3 routes shows as 3 pageviews.
-      gtag("config", "G-ZQ95L5LNJ7", { send_page_view: false });
-    </script>
+    <!-- Google Analytics (GA4) is loaded conditionally from src/lib/analytics.js,
+         only after the cookie-consent banner (src/components/ConsentBanner.jsx)
+         is accepted — see that file instead of adding a static script here. -->
 
 
     <script type="application/ld+json">
