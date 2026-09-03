@@ -5,7 +5,7 @@ import { useSEO } from "../hooks/useSEO";
 import { LINKEDIN_URL, GITHUB_PROFILE_URL, CONTACT_EMAIL } from "../lib/author";
 
 const intro =
-  "Short version: resumebuilder doesn't ask you to create an account, doesn't store your resume anywhere, and only tracks basic usage numbers — which pages get visited, how many resumes get downloaded, and roughly which country visitors are in. The rest of this page explains exactly what that means and what the cookie banner's choices actually do.";
+  "Short version: resumebuilder doesn't ask you to create an account, doesn't store your resume anywhere, and only tracks basic usage numbers — which pages get visited, how many resumes get downloaded, and roughly which country visitors are in. The sections below cover the detail, including what the cookie banner's choices actually control.";
 
 const sections = [
   {
@@ -14,7 +14,7 @@ const sections = [
   },
   {
     heading: "Site analytics (always on)",
-    body: "Every visit is counted through Google Analytics (GA4): which pages you view, and — if you export a resume — that a PDF was downloaded and which template you used. GA4 also attaches your country automatically, based on your IP address at an aggregate level; we never see the IP address itself. This baseline analytics runs for every visitor regardless of the choice you make in the cookie banner. It's how we tell whether the tool is actually useful and where to spend effort next — not personal profiling, just counts.",
+    body: "Every visit is counted through Google Analytics (GA4) — which pages you viewed, and if you exported a resume, that a PDF was downloaded and which template you used. GA4 also attaches your country automatically, based on your IP address at an aggregate level; we never see the IP address itself. This baseline analytics runs for every visitor, regardless of the choice you make in the cookie banner. It's how we tell whether the tool is actually useful and where to spend effort next — counts, not personal profiling.",
   },
   {
     heading: "Cookie choices",
