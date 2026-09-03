@@ -14,13 +14,16 @@ const ConsentBanner = () => {
     }
   }, []);
 
-  const handleAccept = () => {
+  const handleAcceptAll = () => {
     setConsent(true);
     loadGA4();
     setVisible(false);
   };
 
-  const handleDecline = () => {
+  // No cookie on this site is actually required for it to function (no
+  // login, no cart) — so "necessary only" currently means no analytics
+  // cookie gets set at all, same outcome as declining.
+  const handleNecessaryOnly = () => {
     setConsent(false);
     setVisible(false);
   };
@@ -40,17 +43,17 @@ const ConsentBanner = () => {
         <div className="flex items-center gap-3 shrink-0">
           <button
             type="button"
-            onClick={handleDecline}
-            className="font-body text-sm font-medium text-white/70 hover:text-white px-4 py-2 rounded-full border border-white/20 transition-colors"
+            onClick={handleNecessaryOnly}
+            className="font-body text-sm font-medium text-white/70 hover:text-white px-4 py-2 rounded-full border border-white/20 transition-colors whitespace-nowrap"
           >
-            Decline
+            Necessary Only
           </button>
           <button
             type="button"
-            onClick={handleAccept}
-            className="font-body text-sm font-semibold bg-jade text-white px-5 py-2 rounded-full hover:bg-jade/90 transition-colors"
+            onClick={handleAcceptAll}
+            className="font-body text-sm font-semibold bg-jade text-white px-5 py-2 rounded-full hover:bg-jade/90 transition-colors whitespace-nowrap"
           >
-            Accept
+            Accept All
           </button>
         </div>
       </div>
