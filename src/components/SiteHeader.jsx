@@ -45,35 +45,37 @@ const SiteHeader = () => {
           ))}
         </nav>
 
-        <div className="hidden md:flex items-center gap-4">
-          <button
-            type="button"
-            onClick={() => setShowWhatsNew(true)}
-            className="font-body text-sm font-medium text-ink/50 hover:text-ink transition-colors"
-          >
-            v{__APP_VERSION__} · Beta
-          </button>
-          <a
-            href={GITHUB_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 font-body text-sm font-medium text-ink/70 hover:text-ink transition-colors"
-          >
-            <GithubIcon className="w-4 h-4" />
-            Contribute here
-          </a>
-          <a
-            href={DEVELOPER_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 font-body text-sm font-medium text-ink/70 hover:text-ink transition-colors"
-          >
-            <UserCircle className="w-4 h-4" />
-            About developer
-          </a>
+        <div className="hidden md:flex items-center gap-4 shrink-0">
+          <div className="hidden lg:flex items-center gap-4">
+            <button
+              type="button"
+              onClick={() => setShowWhatsNew(true)}
+              className="font-body text-sm font-medium text-ink/50 hover:text-ink transition-colors whitespace-nowrap"
+            >
+              v{__APP_VERSION__} · Beta
+            </button>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 font-body text-sm font-medium text-ink/70 hover:text-ink transition-colors whitespace-nowrap"
+            >
+              <GithubIcon className="w-4 h-4" />
+              Contribute here
+            </a>
+            <a
+              href={DEVELOPER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 font-body text-sm font-medium text-ink/70 hover:text-ink transition-colors whitespace-nowrap"
+            >
+              <UserCircle className="w-4 h-4" />
+              About developer
+            </a>
+          </div>
           <Link
             to="/templates"
-            className="font-body font-medium text-sm bg-jade text-white px-5 py-2.5 rounded-full hover:bg-jade/90 transition-colors"
+            className="font-body font-medium text-sm bg-jade text-white px-5 py-2.5 rounded-full hover:bg-jade/90 transition-colors whitespace-nowrap shrink-0"
           >
             Create Resume
           </Link>

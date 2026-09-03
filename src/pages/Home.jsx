@@ -756,9 +756,9 @@ const Home = () => {
               <div
                 key={id}
                 data-reveal
-                className="bg-white rounded-2xl border border-black/5 overflow-hidden flex flex-col"
+                className="bg-white rounded-2xl border border-black/5 overflow-hidden flex flex-col min-w-0"
               >
-                <div className="h-56 overflow-hidden bg-surface pointer-events-none">
+                <div className="h-56 overflow-hidden bg-surface pointer-events-none min-w-0">
                   <TemplatePreview Template={Template} />
                 </div>
                 <div className="p-6">
@@ -1058,7 +1058,7 @@ const Home = () => {
       {/* ATS success */}
       <section className="px-6 py-20 md:py-28">
         <div className="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
-          <div data-reveal className="order-2 md:order-1 h-64 overflow-hidden bg-white rounded-3xl border border-black/5 shadow-sm">
+          <div data-reveal className="order-2 md:order-1 h-64 overflow-hidden bg-white rounded-3xl border border-black/5 shadow-sm min-w-0">
             <TemplatePreview Template={templates[0].component} scale={0.34} />
           </div>
           <div className="order-1 md:order-2">
@@ -1188,7 +1188,7 @@ const Home = () => {
                 Use This Template
               </Link>
             </div>
-            <div data-reveal className="h-[420px] overflow-hidden bg-surface rounded-2xl border border-black/5 shadow-sm">
+            <div data-reveal className="h-[420px] overflow-hidden bg-surface rounded-2xl border border-black/5 shadow-sm min-w-0">
               <TemplatePreview
                 Template={activeTemplate.component}
                 scale={0.46}
