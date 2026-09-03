@@ -6,23 +6,19 @@ const ConsentBanner = () => {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const consent = getConsent();
-    if (consent === "granted") {
-      loadGA4();
-    } else if (consent === null) {
-      setVisible(true);
-    }
+    // Page views, the resume_download event, and GA4's own aggregate
+    // country detection are treated as core/baseline analytics and run
+    // regardless of which button is picked — this consent choice only
+    // gates whatever additional, non-essential tracking gets added later.
+    loadGA4();
+    if (getConsent() === null) setVisible(true);
   }, []);
 
   const handleAcceptAll = () => {
     setConsent(true);
-    loadGA4();
     setVisible(false);
   };
 
-  // No cookie on this site is actually required for it to function (no
-  // login, no cart) — so "necessary only" currently means no analytics
-  // cookie gets set at all, same outcome as declining.
   const handleNecessaryOnly = () => {
     setConsent(false);
     setVisible(false);
@@ -34,7 +30,9 @@ const ConsentBanner = () => {
     <div className="fixed bottom-0 inset-x-0 z-[60] bg-ink text-white px-6 py-4">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center gap-4 justify-between">
         <p className="font-body text-white/70 text-sm text-center sm:text-left">
-          We use cookies for basic analytics to understand site usage. See our{" "}
+          We use core analytics cookies to see how the site is used.
+          &quot;Accept All&quot; also allows any additional, optional
+          analytics we add later. See our{" "}
           <Link to="/privacy" className="underline underline-offset-2 hover:text-white">
             Privacy Policy
           </Link>{" "}
