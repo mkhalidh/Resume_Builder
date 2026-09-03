@@ -12,8 +12,12 @@ export const setConsent = (granted) => {
 };
 
 // Mirrors the gtag.js loader that used to be a static, unconditional script
-// in index.html — moved into JS so it only runs once the user accepts the
-// cookie banner (or immediately on future visits, once consent is stored).
+// in index.html — moved into JS so ConsentBanner controls when it runs.
+// Currently called unconditionally on every visit (page views, the
+// resume_download event, and country are treated as core analytics); kept
+// as a JS-triggered loader rather than a static tag so any future,
+// non-essential tracking can gate itself behind getConsent() === "granted"
+// without needing to touch index.html again.
 export const loadGA4 = () => {
   if (typeof window.gtag === "function") return;
 
