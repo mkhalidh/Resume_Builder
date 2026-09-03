@@ -15,7 +15,7 @@ const sections = [
   },
   {
     heading: "Analytics & cookies",
-    body: "We use Google Analytics (GA4) to understand how many people visit the site and which pages are useful. GA4 sets cookies to do this, but it only runs after you accept the cookie banner shown on your first visit — if you decline, no analytics cookies are set. You can change your choice at any time by clearing your browser's site data for resumebuilder, which brings the banner back.",
+    body: "We use Google Analytics (GA4) to understand how many people visit the site and which pages are useful. No cookie on this site is required for it to actually work — the banner shown on your first visit lets you choose \"Necessary Only\" (no analytics cookies are set) or \"Accept All\" (GA4 runs). You can change your choice at any time by clearing your browser's site data for resumebuilder, which brings the banner back.",
   },
   {
     heading: "Advertising",

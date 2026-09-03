@@ -47,8 +47,8 @@ const Templates = () => {
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {templates.map(({ id, name, description, component: Template }) => (
-            <div key={id} className="bg-jade-50 rounded-3xl p-4">
-              <div className="h-72 overflow-hidden bg-white rounded-2xl shadow-sm pointer-events-none">
+            <div key={id} className="bg-jade-50 rounded-3xl p-4 min-w-0">
+              <div className="h-72 overflow-hidden bg-white rounded-2xl shadow-sm pointer-events-none min-w-0">
                 <TemplatePreview Template={Template} scale={0.36} />
               </div>
               <div className="pt-5 px-2 pb-2">
