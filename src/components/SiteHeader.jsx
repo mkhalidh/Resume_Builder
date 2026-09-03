@@ -10,6 +10,7 @@ const navLinks = [
   { label: "How it works", to: "/#features" },
   { label: "Examples", to: "/#examples" },
   { label: "Articles", to: "/blog" },
+  { label: "About", to: "/about" },
 ];
 
 const GITHUB_URL = "https://github.com/mkhalidh/Resume_Builder";
@@ -32,12 +33,12 @@ const SiteHeader = () => {
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-6 ml-8 mr-auto">
           {navLinks.map((link) => (
             <Link
               key={link.label}
               to={link.to}
-              className="font-body text-sm font-medium text-ink/70 hover:text-ink transition-colors"
+              className="font-body text-sm font-medium text-ink/70 hover:text-ink transition-colors whitespace-nowrap"
             >
               {link.label}
             </Link>
