@@ -15,7 +15,7 @@ const sections = [
   },
   {
     heading: "Analytics & cookies",
-    body: "We use Google Analytics (GA4) to understand how many people visit the site and which pages are useful. No cookie on this site is required for it to actually work — the banner shown on your first visit lets you choose \"Necessary Only\" (no analytics cookies are set) or \"Accept All\" (GA4 runs). You can change your choice at any time by clearing your browser's site data for resumebuilder, which brings the banner back.",
+    body: "No cookie on this site is required for it to actually work — the banner shown on your first visit lets you choose \"Necessary Only\" or \"Accept All.\" Choosing \"Necessary Only\" sets no cookies at all; we don't measure anything. Choosing \"Accept All\" turns on Google Analytics (GA4), which tracks page views and one event — when you download a resume PDF, along with which template you used — plus your country, derived automatically from your IP address at an aggregate level (we don't see the address itself). You can change your choice at any time by clearing your browser's site data for resumebuilder, which brings the banner back.",
   },
   {
     heading: "Advertising",
