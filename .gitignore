@@ -15,7 +15,6 @@ dist-ssr
 pdf_test_results
 
 # Editor directories and files
-.vscode/*
 !.vscode/extensions.json
 .idea
 .DS_Store
@@ -24,4 +23,4 @@ pdf_test_results
 *.njsproj
 *.sln
 *.sw?
-.env*
+config.bat
