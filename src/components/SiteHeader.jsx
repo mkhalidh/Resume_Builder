@@ -5,6 +5,7 @@ import { GithubIcon } from "./BrandIcons";
 import WhatsNewModal from "./WhatsNewModal";
 
 const navLinks = [
+  { label: "Home", to: "/" },
   { label: "Templates", to: "/templates" },
   { label: "How it works", to: "/#features" },
   { label: "Examples", to: "/#examples" },
