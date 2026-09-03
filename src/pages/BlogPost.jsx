@@ -4,10 +4,7 @@ import { getPost, getRelatedPosts } from "../blog/posts";
 import Footer from "../components/Footer";
 import { GithubIcon, LinkedinIcon } from "../components/BrandIcons";
 import { useSEO, SITE_URL } from "../hooks/useSEO";
-
-const AUTHOR_NAME = "Muhammad Khalid Hussain";
-const LINKEDIN_URL = "https://www.linkedin.com/in/muhammad-khalid-hussain-384752202/";
-const GITHUB_PROFILE_URL = "https://github.com/mkhalidh/";
+import { AUTHOR_NAME, LINKEDIN_URL, GITHUB_PROFILE_URL } from "../lib/author";
 
 // Post body text can embed a markdown-style [label](url) link to cite an
 // external source — this splits on that pattern and renders a real <a> in
