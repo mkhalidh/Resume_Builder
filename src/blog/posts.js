@@ -7,6 +7,7 @@ export const posts = [
     gradient: "from-violet to-violet/60",
     readTime: "4 min read",
     datePublished: "2026-07-26",
+    hub: "Resume Summary & Objective",
     tags: ["writing", "resume-basics"],
     sections: [
       {
@@ -36,7 +37,7 @@ export const posts = [
       },
       {
         heading: "One last check",
-        body: "Read your summary out loud. If it sounds like something you'd say about a stranger rather than something true about your own work, rewrite it until it doesn't. For more examples across different industries, [Indeed's guide to writing a resume summary](https://www.indeed.com/career-advice/resumes-cover-letters/how-to-write-a-resume-summary) is a solid reference.",
+        body: "Read your summary out loud. If it sounds like something you'd say about a stranger rather than something true about your own work, rewrite it until it doesn't. The same specificity rule applies below the summary too — swap in a stronger [action verb](/blog/action-verbs-to-replace-responsible-for) for each bullet, and pick a [resume format](/blog/only-resume-format-guide-you-need) that actually shows off the experience your summary is pointing to. For more examples across different industries, [Indeed's guide to writing a resume summary](https://www.indeed.com/career-advice/resumes-cover-letters/how-to-write-a-resume-summary) is a solid reference.",
       },
     ],
   },
@@ -48,6 +49,7 @@ export const posts = [
     gradient: "from-jade to-jade-600",
     readTime: "5 min read",
     datePublished: "2026-07-26",
+    hub: "Resume Format & Templates",
     tags: ["formatting", "resume-basics"],
     sections: [
       {
@@ -72,7 +74,7 @@ export const posts = [
       },
       {
         heading: "Format is a container, not a fix",
-        body: "No format rescues weak content. Pick the one that presents your actual experience honestly and clearly, then spend your remaining effort on the bullet points themselves — that's where a resume is actually won or lost. If you want a deeper breakdown of each format with real examples, [Indeed's resume format guide](https://www.indeed.com/career-advice/resumes-cover-letters/resume-format-guide) covers it well.",
+        body: "No format rescues weak content. Pick the one that presents your actual experience honestly and clearly, then spend your remaining effort on the bullet points themselves — that's where a resume is actually won or lost. Start with the [action verbs](/blog/action-verbs-to-replace-responsible-for) in each bullet, then make sure your [resume summary](/blog/resume-summary-that-doesnt-sound-generic) up top isn't undoing that work with vague filler. If you want a deeper breakdown of each format with real examples, [Indeed's resume format guide](https://www.indeed.com/career-advice/resumes-cover-letters/resume-format-guide) covers it well.",
       },
     ],
   },
@@ -84,6 +86,7 @@ export const posts = [
     gradient: "from-indigo-400 to-indigo-600",
     readTime: "3 min read",
     datePublished: "2026-07-26",
+    hub: "Action Verbs & Word Choice",
     tags: ["writing", "bullet-points"],
     sections: [
       {
@@ -108,13 +111,26 @@ export const posts = [
       },
       {
         heading: "Pair the verb with a result",
-        body: "The verb swap only does half the work. “Streamlined the onboarding process” is better than “Responsible for onboarding,” but “Streamlined onboarding, cutting new-hire ramp-up time from three weeks to one” is what actually gets remembered. If you don't have a number, a concrete before/after works almost as well. For a longer reference list, [Harvard's Office of Career Services list of resume action verbs](https://ocs.fas.harvard.edu/list-action-verbs) is one of the most commonly cited ones out there.",
+        body: "The verb swap only does half the work. “Streamlined the onboarding process” is better than “Responsible for onboarding,” but “Streamlined onboarding, cutting new-hire ramp-up time from three weeks to one” is what actually gets remembered. If you don't have a number, a concrete before/after works almost as well. The same principle carries into your [resume summary](/blog/resume-summary-that-doesnt-sound-generic) — and once the wording is fixed, double-check it's sitting in a [resume format](/blog/only-resume-format-guide-you-need) that actually puts those bullets front and center. For a longer reference list, [Harvard's Office of Career Services list of resume action verbs](https://ocs.fas.harvard.edu/list-action-verbs) is one of the most commonly cited ones out there.",
       },
     ],
   },
 ];
 
 export const getPost = (slug) => posts.find((p) => p.slug === slug);
+
+// One entry per content hub, pointing at that hub's pillar post (the first
+// post tagged with that hub) — used to populate the Blog nav dropdown.
+export const getHubs = () => {
+  const seen = new Set();
+  const hubs = [];
+  for (const post of posts) {
+    if (!post.hub || seen.has(post.hub)) continue;
+    seen.add(post.hub);
+    hubs.push({ hub: post.hub, slug: post.slug });
+  }
+  return hubs;
+};
 
 export const getRelatedPosts = (slug, limit = 2) => {
   const current = getPost(slug);

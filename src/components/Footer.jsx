@@ -1,7 +1,12 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { FileText } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "./BrandIcons";
 import { LINKEDIN_URL, GITHUB_PROFILE_URL } from "../lib/author";
+import WhatsNewModal from "./WhatsNewModal";
+
+const GITHUB_REPO_URL = "https://github.com/mkhalidh/Resume_Builder";
+const DEVELOPER_URL = "https://web-sepia-zeta-76e1668kme.vercel.app/";
 
 const columns = [
   {
@@ -32,6 +37,8 @@ const columns = [
   {
     title: "More by the Developer",
     links: [
+      { label: "Contribute on GitHub", to: GITHUB_REPO_URL },
+      { label: "About the developer", to: DEVELOPER_URL },
       { label: "SSUET Notes", to: "https://ssuet-notes12.vercel.app/" },
       { label: "SSUET Connect", to: "https://ssuetconnects.vercel.app/" },
       { label: "Food Analyzer", to: "https://github.com/mkhalidh/Food_Analyzer" },
@@ -52,6 +59,8 @@ const socials = [
 ];
 
 const Footer = () => {
+  const [showWhatsNew, setShowWhatsNew] = useState(false);
+
   return (
     <footer className="bg-ink px-6 pt-16 pb-8">
       <div className="max-w-6xl mx-auto">
@@ -115,7 +124,14 @@ const Footer = () => {
             >
               Muhammad Khalid Hussain
             </a>
-            .
+            .{" "}
+            <button
+              type="button"
+              onClick={() => setShowWhatsNew(true)}
+              className="text-white/40 hover:text-white transition-colors underline underline-offset-2"
+            >
+              v{__APP_VERSION__} · Beta · What&apos;s New
+            </button>
           </p>
           <div className="flex items-center gap-3">
             {socials.map(({ icon: Icon, label, href }) => (
@@ -133,6 +149,8 @@ const Footer = () => {
           </div>
         </div>
       </div>
+
+      <WhatsNewModal open={showWhatsNew} onClose={() => setShowWhatsNew(false)} />
     </footer>
   );
 };
