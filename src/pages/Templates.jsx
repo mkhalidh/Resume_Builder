@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { Check, Sparkles } from "lucide-react";
 import { templates } from "../templates";
 import TemplatePreview from "../components/TemplatePreview";
@@ -52,9 +52,12 @@ const Templates = () => {
                 <TemplatePreview Template={Template} scale={0.36} />
               </div>
               <div className="pt-5 px-2 pb-2">
-                <h3 className="font-display font-semibold text-ink text-lg mb-1">
+                <Link
+                  to={`/templates/${id}`}
+                  className="font-display font-semibold text-ink text-lg mb-1 block hover:text-jade-600 transition-colors"
+                >
                   {name}
-                </h3>
+                </Link>
                 <p className="font-body text-ink/60 text-sm mb-5 leading-relaxed">
                   {description}
                 </p>

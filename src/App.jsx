@@ -4,6 +4,7 @@ import SiteHeader from "./components/SiteHeader";
 import ConsentBanner from "./components/ConsentBanner";
 import Home from "./pages/Home";
 import Templates from "./pages/Templates";
+import TemplateLanding from "./pages/TemplateLanding";
 import Builder from "./pages/Builder";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
@@ -60,6 +61,7 @@ const App = () => {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/templates" element={<Templates />} />
+        <Route path="/templates/:id" element={<TemplateLanding />} />
         <Route path="/builder" element={<Builder />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />

@@ -37,7 +37,7 @@ export const posts = [
       },
       {
         heading: "One last check",
-        body: "Read your summary out loud. If it sounds like something you'd say about a stranger rather than something true about your own work, rewrite it until it doesn't. The same specificity rule applies below the summary too — swap in a stronger [action verb](/blog/action-verbs-to-replace-responsible-for) for each bullet, and pick a [resume format](/blog/only-resume-format-guide-you-need) that actually shows off the experience your summary is pointing to. For more examples across different industries, [Indeed's guide to writing a resume summary](https://www.indeed.com/career-advice/resumes-cover-letters/how-to-write-a-resume-summary) is a solid reference.",
+        body: "Read your summary out loud. If it sounds like something you'd say about a stranger rather than something true about your own work, rewrite it until it doesn't. The same specificity rule applies below the summary too — swap in a stronger [action verb](/blog/action-verbs-to-replace-responsible-for) for each bullet, and pick a [resume format](/blog/only-resume-format-guide-you-need) that actually shows off the experience your summary is pointing to. Not sure what that looks like for your specific role? See [resume examples by job and industry](/blog/resume-examples-by-job-and-industry). For more examples across different industries, [Indeed's guide to writing a resume summary](https://www.indeed.com/career-advice/resumes-cover-letters/how-to-write-a-resume-summary) is a solid reference.",
       },
     ],
   },
@@ -74,7 +74,7 @@ export const posts = [
       },
       {
         heading: "Format is a container, not a fix",
-        body: "No format rescues weak content. Pick the one that presents your actual experience honestly and clearly, then spend your remaining effort on the bullet points themselves — that's where a resume is actually won or lost. Start with the [action verbs](/blog/action-verbs-to-replace-responsible-for) in each bullet, then make sure your [resume summary](/blog/resume-summary-that-doesnt-sound-generic) up top isn't undoing that work with vague filler. If you want a deeper breakdown of each format with real examples, [Indeed's resume format guide](https://www.indeed.com/career-advice/resumes-cover-letters/resume-format-guide) covers it well.",
+        body: "No format rescues weak content. Pick the one that presents your actual experience honestly and clearly, then spend your remaining effort on the bullet points themselves — that's where a resume is actually won or lost. Start with the [action verbs](/blog/action-verbs-to-replace-responsible-for) in each bullet, then make sure your [resume summary](/blog/resume-summary-that-doesnt-sound-generic) up top isn't undoing that work with vague filler. For what this looks like fully filled out, browse [resume examples by role](/blog/resume-examples-by-job-and-industry). If you want a deeper breakdown of each format with real examples, [Indeed's resume format guide](https://www.indeed.com/career-advice/resumes-cover-letters/resume-format-guide) covers it well.",
       },
     ],
   },
@@ -111,7 +111,162 @@ export const posts = [
       },
       {
         heading: "Pair the verb with a result",
-        body: "The verb swap only does half the work. “Streamlined the onboarding process” is better than “Responsible for onboarding,” but “Streamlined onboarding, cutting new-hire ramp-up time from three weeks to one” is what actually gets remembered. If you don't have a number, a concrete before/after works almost as well. The same principle carries into your [resume summary](/blog/resume-summary-that-doesnt-sound-generic) — and once the wording is fixed, double-check it's sitting in a [resume format](/blog/only-resume-format-guide-you-need) that actually puts those bullets front and center. For a longer reference list, [Harvard's Office of Career Services list of resume action verbs](https://ocs.fas.harvard.edu/list-action-verbs) is one of the most commonly cited ones out there.",
+        body: "The verb swap only does half the work. “Streamlined the onboarding process” is better than “Responsible for onboarding,” but “Streamlined onboarding, cutting new-hire ramp-up time from three weeks to one” is what actually gets remembered. If you don't have a number, a concrete before/after works almost as well. The same principle carries into your [resume summary](/blog/resume-summary-that-doesnt-sound-generic) — and once the wording is fixed, double-check it's sitting in a [resume format](/blog/only-resume-format-guide-you-need) that actually puts those bullets front and center. For a longer reference list, [Harvard's Office of Career Services list of resume action verbs](https://ocs.fas.harvard.edu/list-action-verbs) is one of the most commonly cited ones out there. Want to see this applied to a specific job? Browse [resume examples by role](/blog/resume-examples-by-job-and-industry).",
+      },
+    ],
+  },
+  {
+    slug: "resume-examples-by-job-and-industry",
+    title: "Resume Examples by Job and Industry",
+    excerpt:
+      "The structure barely changes across roles. What you lead with does — see it broken down by job.",
+    gradient: "from-gold to-gold/60",
+    readTime: "3 min read",
+    datePublished: "2026-09-14",
+    hub: "Resume Examples by Role",
+    tags: ["examples", "resume-basics"],
+    sections: [
+      {
+        heading: "The format stays the same. The emphasis doesn't.",
+        body: "Every good resume still follows the same [reverse-chronological or hybrid format](/blog/only-resume-format-guide-you-need) and the same rule of [swapping weak verbs for strong ones](/blog/action-verbs-to-replace-responsible-for). What actually changes from job to job is what you lead with — a customer service resume needs to prove you can de-escalate and retain accounts; a nursing resume needs certifications and patient outcomes visible in seconds; a first resume with no work history needs to make coursework and clubs read like real experience. The examples below show what that looks like for each.",
+      },
+      {
+        heading: "Browse by role",
+        list: [
+          "[Customer Service Resume Examples](/blog/customer-service-resume-examples)",
+          "[Nursing Resume Examples](/blog/nursing-resume-examples)",
+          "[Resume Examples for College Students](/blog/college-student-resume-examples)",
+        ],
+      },
+      {
+        heading: "More roles are on the way",
+        body: "This list grows over time — each one gets the same treatment: what to lead with, a real before/after bullet point, and the specific skills worth naming. If your [resume summary](/blog/resume-summary-that-doesnt-sound-generic) is still generic, that's the same fix regardless of which role you're in — start there first.",
+      },
+    ],
+  },
+  {
+    slug: "customer-service-resume-examples",
+    title: "Customer Service Resume Examples That Actually Get Interviews",
+    excerpt:
+      "Recruiters skim for two things: can you calm someone down, and can you do it at volume. Here's how to prove both.",
+    gradient: "from-jade to-jade-600",
+    readTime: "4 min read",
+    datePublished: "2026-09-14",
+    hub: "Resume Examples by Role",
+    tags: ["examples", "resume-basics"],
+    sections: [
+      {
+        heading: "What a customer service resume actually needs to prove",
+        body: "Most customer service resumes list soft skills — “friendly,” “patient,” “team player” — that describe a personality, not a track record. A recruiter skimming a stack of these is looking for two specific things: can this person handle volume without the quality dropping, and can they de-escalate a bad situation without it turning into a complaint. Numbers prove both. Personality adjectives prove neither.",
+      },
+      {
+        heading: "Before and after",
+        body: "Before: “Responsible for answering customer calls and resolving issues in a friendly and professional manner.”\n\nAfter: “Resolved 60+ customer inquiries daily across phone and chat, maintaining a 95% satisfaction score while cutting average handle time by 20%.”\n\nSame job. The second version gives a recruiter something to compare against every other applicant — volume, a quality metric, and an efficiency gain.",
+      },
+      {
+        heading: "Skills worth naming specifically",
+        list: [
+          "The actual tools you've used — Zendesk, Salesforce Service Cloud, Intercom, a specific POS or CRM system",
+          "De-escalation or conflict resolution, backed by a concrete example rather than the word alone",
+          "Multichannel experience (phone, chat, email) if you have it — many roles now expect it",
+          "Any metric you were measured on: CSAT, NPS, average handle time, first-contact resolution rate",
+        ],
+      },
+      {
+        heading: "Bullet points to start from",
+        list: [
+          "Handled [X] customer interactions per [day/week] across [channels], maintaining a [Y]% satisfaction rating",
+          "Resolved escalated complaints by [specific action], reducing repeat contacts by [X]%",
+          "Trained [X] new hires on [system/process], cutting onboarding time by [X]%",
+        ],
+      },
+      {
+        heading: "Put it together",
+        body: "Lead with a [resume summary](/blog/resume-summary-that-doesnt-sound-generic) that names your volume and your strongest metric in one line, then use [stronger verbs](/blog/action-verbs-to-replace-responsible-for) than “responsible for” or “handled” throughout — “resolved,” “de-escalated,” “retained” all do more work. For the overall layout, the [hybrid resume format](/blog/only-resume-format-guide-you-need) is a solid default here since it lets you put a skills line up top before the job history. See more [examples by role](/blog/resume-examples-by-job-and-industry).",
+      },
+    ],
+  },
+  {
+    slug: "nursing-resume-examples",
+    title: "Nursing Resume Examples: What to Put First",
+    excerpt:
+      "Licenses and certifications need to be visible before a recruiter even reaches your work history. Here's the layout that does it.",
+    gradient: "from-violet to-violet/60",
+    readTime: "4 min read",
+    datePublished: "2026-09-14",
+    hub: "Resume Examples by Role",
+    tags: ["examples", "resume-basics"],
+    sections: [
+      {
+        heading: "Licenses come before your job history, not after",
+        body: "A nurse recruiter is checking one thing before anything else: are you actually licensed for this role, in this state, right now. If your RN license, specialty certifications (BLS, ACLS, PALS, whatever applies), and clinical setting aren't visible in the first few lines, the resume reads as incomplete even if the experience underneath it is strong. Put a certifications line directly under your name and title, before the summary.",
+      },
+      {
+        heading: "Before and after",
+        body: "Before: “Responsible for providing nursing care to patients in a busy hospital unit.”\n\nAfter: “Managed care for a 6-8 patient caseload on a 32-bed medical-surgical unit, maintaining a 98% patient satisfaction score and zero medication errors over 18 months.”\n\nThe second version gives a hiring manager the exact context (unit type, caseload) and the outcomes that actually get reviewed in nursing hiring — patient ratios, safety record, satisfaction scores.",
+      },
+      {
+        heading: "What to include beyond the job history",
+        list: [
+          "Active license number and state, plus expiration date if your resume format has room",
+          "Certifications, each with the issuing body (e.g. “BLS — American Heart Association”)",
+          "Clinical setting specifics: unit type, bed count, typical patient ratio",
+          "EMR/charting systems you're proficient in (Epic, Cerner, Meditech)",
+        ],
+      },
+      {
+        heading: "Bullet points to start from",
+        list: [
+          "Provided direct patient care for a [X]-patient caseload on a [unit type] unit, achieving [metric]",
+          "Administered medications and treatments per physician orders with zero errors over [timeframe]",
+          "Collaborated with [interdisciplinary team] to reduce [readmission rate/fall rate/wait time] by [X]%",
+        ],
+      },
+      {
+        heading: "Put it together",
+        body: "Certifications first, then a [resume summary](/blog/resume-summary-that-doesnt-sound-generic) naming your specialty and years of experience, then work history written with the same [specific, result-focused verbs](/blog/action-verbs-to-replace-responsible-for) as any other resume — “managed,” “administered,” “collaborated” read stronger than “responsible for.” A [reverse-chronological format](/blog/only-resume-format-guide-you-need) works well here since continuity of licensure and clinical hours matters to reviewers. See more [examples by role](/blog/resume-examples-by-job-and-industry).",
+      },
+    ],
+  },
+  {
+    slug: "college-student-resume-examples",
+    title: "Resume Examples for College Students With No Work Experience",
+    excerpt:
+      "You have more relevant experience than you think — it's just sitting in your coursework and clubs, not a job history.",
+    gradient: "from-indigo-400 to-indigo-600",
+    readTime: "4 min read",
+    datePublished: "2026-09-14",
+    hub: "Resume Examples by Role",
+    tags: ["examples", "resume-basics"],
+    sections: [
+      {
+        heading: "“No experience” usually just means no job title",
+        body: "A group project with a deadline, a club you organized events for, a class project that shipped something real — these are experience. The mistake most students make is leaving them off because they weren't a paid job, then submitting a thin resume that undersells what they've actually done. Recruiters hiring for entry-level roles expect a student resume to lean on coursework and activities — that's normal, not a red flag.",
+      },
+      {
+        heading: "Before and after",
+        body: "Before: “Member of Marketing Club. Also did a group project in my Business Statistics class.”\n\nAfter: “Led a 4-person team analyzing campus dining survey data for a Business Statistics capstone, presenting findings to 3 university administrators that informed a menu change. Marketing Club: coordinated logistics for a 200-person campus event, managing a $2,000 budget.”\n\nSame activities. The second version turns them into the same kind of result-driven bullet a job history would have — team size, scope, outcome.",
+      },
+      {
+        heading: "What to lead with instead of a job history",
+        list: [
+          "Relevant coursework, especially projects with a deliverable or presentation",
+          "Leadership in clubs, teams, or volunteer roles — even informal leadership (“organized,” “coordinated”) counts",
+          "Any freelance, tutoring, or campus job work, even if it feels minor",
+          "Technical or software skills from classes, even ones you haven't used professionally yet",
+        ],
+      },
+      {
+        heading: "Bullet points to start from",
+        list: [
+          "Led a [X]-person team on [class/club project], resulting in [outcome or deliverable]",
+          "Managed a $[X] budget for [event/organization], coordinating [logistics detail]",
+          "Built [project] using [tool/language] for [class], achieving [result if measurable]",
+        ],
+      },
+      {
+        heading: "Put it together",
+        body: "A [resume objective rather than a summary](/blog/resume-summary-that-doesnt-sound-generic) often makes more sense here, since you're stating what you're aiming for rather than summarizing years of experience you don't have yet. Use the same [specific action verbs](/blog/action-verbs-to-replace-responsible-for) as any other resume — coursework deserves “led” and “built,” not “helped with.” A [hybrid format](/blog/only-resume-format-guide-you-need) that puts a skills section near the top, before the (short) activity history, tends to work best. See more [examples by role](/blog/resume-examples-by-job-and-industry).",
       },
     ],
   },
