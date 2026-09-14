@@ -13,7 +13,7 @@ const TagGroup = ({ label, items }) => {
       <div className="flex flex-wrap gap-2">
         {list.map((tag, i) => (
           <span
-            key={i}
+            key={i} data-print-entry
             className="inline-block font-body text-xs text-ink/70 border border-ink/15 rounded-full px-3 h-7 leading-7"
           >
             {tag}
@@ -34,7 +34,7 @@ const ExperienceSection = ({ data }) => (
     </h2>
     <div className="space-y-7">
       {data.experiences.map((exp, i) => (
-        <div key={i} className="grid grid-cols-[1fr_auto] gap-4">
+        <div key={i} data-print-entry className="grid grid-cols-[1fr_auto] gap-4">
           <div>
             {exp.mainHeading && (
               <h3 className="font-display font-semibold text-ink text-base">
@@ -72,7 +72,7 @@ const ProjectsSection = ({ data }) => {
         {data.projects.map(
           (project, i) =>
             project.mainHeading && (
-              <div key={i} className="grid grid-cols-[1fr_auto] gap-4">
+              <div key={i} data-print-entry className="grid grid-cols-[1fr_auto] gap-4">
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="font-display font-semibold text-ink text-base">
@@ -106,7 +106,7 @@ const EducationSection = ({ data }) => (
     </h2>
     <div className="space-y-4">
       {data.education.map((edu, i) => (
-        <div key={i} className="grid grid-cols-[1fr_auto] gap-4">
+        <div key={i} data-print-entry className="grid grid-cols-[1fr_auto] gap-4">
           <div>
             {edu.mainHeading && (
               <h3 className="font-display font-semibold text-ink text-base">
@@ -139,7 +139,7 @@ const CertificationsSection = ({ data }) => {
         {data.certifications.map(
           (cert, i) =>
             cert.mainHeading && (
-              <div key={i} className="grid grid-cols-[1fr_auto] gap-4">
+              <div key={i} data-print-entry className="grid grid-cols-[1fr_auto] gap-4">
                 <div>
                   <h3 className="font-display font-semibold text-ink text-base">
                     {cert.mainHeading}

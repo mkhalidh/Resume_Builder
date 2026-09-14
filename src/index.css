@@ -199,3 +199,57 @@ body{
   /* Replace 'normal' with a specific weight if needed */
   font-style: normal;
 }
+
+/* Resume PDF export: window.print() on the real rendered DOM, not a canvas
+   screenshot — see Builder.jsx handleDownload. Site chrome (nav, form,
+   buttons — see print:hidden usages) is removed with display:none so it
+   takes up zero space, and .resume-print-area is left in normal document
+   flow (no position:absolute/fixed) so the browser's own pagination engine
+   can flow it across as many real pages as the content needs. */
+@media print {
+  /* A CSS box's own padding-top/bottom is only rendered on its first/last
+     fragment when it spans multiple printed pages (standard "slice"
+     fragmentation behavior) — with @page margin at 0, that meant every
+     continuation page (2, 3, ...) had a heading sitting at literally 0pt
+     from the physical page edge, confirmed by measuring actual PDF output
+     (page 1 heading: 34pt from top; page 2 heading: 0pt). Giving every
+     page a real margin here fixes that consistently for every template,
+     without touching any of them individually. Left/right stay 0 since
+     every template already handles its own horizontal padding, which
+     doesn't have this fragmentation problem (only vertical does). */
+  @page {
+    size: A4;
+    margin: 12mm 0;
+  }
+
+  .resume-print-area {
+    /* Overrides the on-screen zoom-to-fit-viewport scale and fixed preview
+       width (see Builder.jsx) so the printed output is always true A4
+       width, never shrunk or clipped. */
+    zoom: 1 !important;
+    width: 210mm !important;
+    box-shadow: none !important;
+  }
+
+  /* Real-PDF testing turned up the opposite of what the old comment here
+     claimed: break-inside:avoid on *every* descendant is not harmless on
+     an oversized element. Confirmed in BoldTemplate: applying it to the
+     wrapper that holds the profile photo *and* the whole multi-page
+     content grid made Chrome push that unbreakable-looking wrapper to a
+     fresh page first, then do the same again for the (also avoid'd) grid
+     inside it — a photo stranded alone on page 2, then a further blank
+     gap before real content resumed on page 3. Scoping this to leaf-level
+     "entry" cards only avoids that cascade while still preventing an
+     individual job/project/etc. entry from splitting mid-paragraph.
+     Templates mark their repeated entries with data-print-entry (see any
+     ExperienceSection/ProjectsSection/etc.) instead of relying on a
+     blanket selector. */
+  [data-print-entry] {
+    break-inside: avoid;
+  }
+
+  .resume-print-area * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

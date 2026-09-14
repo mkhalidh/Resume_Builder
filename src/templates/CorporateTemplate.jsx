@@ -31,7 +31,7 @@ const ExperienceSection = ({ data }) => (
       {data.experiences?.map(
         (exp, i) =>
           (exp.mainHeading || exp.companyName) && (
-            <div key={i} className="grid grid-cols-[120px_1fr] gap-6 py-5 first:pt-0">
+            <div key={i} data-print-entry className="grid grid-cols-[120px_1fr] gap-6 py-5 first:pt-0">
               <p className="font-body text-ink/40 text-xs pt-1">{exp.date}</p>
               <div>
                 {exp.mainHeading && (
@@ -66,7 +66,7 @@ const ProjectsSection = ({ data }) => (
       {data.projects?.map(
         (project, i) =>
           project.mainHeading && (
-            <div key={i} className="grid grid-cols-[120px_1fr] gap-6 py-5 first:pt-0">
+            <div key={i} data-print-entry className="grid grid-cols-[120px_1fr] gap-6 py-5 first:pt-0">
               <p className="font-body text-ink/40 text-xs pt-1">{project.date}</p>
               <div>
                 <div className="flex items-center gap-2">
@@ -97,7 +97,7 @@ const EducationSection = ({ data }) => (
       {data.education?.map(
         (edu, i) =>
           (edu.mainHeading || edu.schoolName) && (
-            <div key={i} className="grid grid-cols-[120px_1fr] gap-6 py-5 first:pt-0">
+            <div key={i} data-print-entry className="grid grid-cols-[120px_1fr] gap-6 py-5 first:pt-0">
               <p className="font-body text-ink/40 text-xs pt-1">{edu.date}</p>
               <div>
                 {edu.schoolName && (
@@ -127,7 +127,7 @@ const CertificationsSection = ({ data }) => {
         {data.certifications.map(
           (cert, i) =>
             cert.mainHeading && (
-              <div key={i} className="grid grid-cols-[120px_1fr] gap-6 py-5 first:pt-0">
+              <div key={i} data-print-entry className="grid grid-cols-[120px_1fr] gap-6 py-5 first:pt-0">
                 <p className="font-body text-ink/40 text-xs pt-1">{cert.date}</p>
                 <div>
                   <h3 className="font-display font-semibold text-ink text-base">

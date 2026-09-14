@@ -16,7 +16,7 @@ const ExperienceSection = ({ data }) => (
       {data.experiences?.map(
         (exp, i) =>
           (exp.mainHeading || exp.companyName) && (
-            <div key={i} className="bg-surface rounded-xl p-5">
+            <div key={i} data-print-entry className="bg-surface rounded-xl p-5">
               <div className="flex items-baseline justify-between mb-1">
                 {exp.mainHeading && (
                   <h3 className="font-display font-semibold text-ink text-base">
@@ -55,7 +55,7 @@ const ProjectsSection = ({ data }) => (
       {data.projects?.map(
         (project, i) =>
           project.mainHeading && (
-            <div key={i} className="bg-surface rounded-xl p-5">
+            <div key={i} data-print-entry className="bg-surface rounded-xl p-5">
               <div className="flex items-baseline justify-between mb-1">
                 <div className="flex items-center gap-2">
                   <h3 className="font-display font-semibold text-ink text-base">
@@ -90,7 +90,7 @@ const EducationSection = ({ data }) => (
       {data.education?.map(
         (edu, i) =>
           (edu.mainHeading || edu.schoolName) && (
-            <div key={i} className="flex items-baseline justify-between">
+            <div key={i} data-print-entry className="flex items-baseline justify-between">
               <div>
                 {edu.schoolName && (
                   <h3 className="font-display font-semibold text-ink text-sm">
@@ -124,7 +124,7 @@ const CertificationsSection = ({ data }) => {
         {data.certifications.map(
           (cert, i) =>
             cert.mainHeading && (
-              <div key={i} className="flex items-baseline justify-between">
+              <div key={i} data-print-entry className="flex items-baseline justify-between">
                 <div>
                   <h3 className="font-display font-semibold text-ink text-sm">
                     {cert.mainHeading}
@@ -178,13 +178,32 @@ const BoldTemplate = ({ data, imageUrl }) => {
         {imageUrl && (
           <img
             src={displayImageUrl}
-            className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-lg -mt-12 mb-8"
+            // A negative margin pulling this up to overlap the coral
+            // header above reads fine on screen, but confuses Chrome's
+            // print pagination near a page-break decision point badly
+            // enough that it pushed the photo onto its own near-empty
+            // page (confirmed by generating and measuring actual PDF
+            // output) — not worth the overlap effect in print.
+            className="w-24 h-24 rounded-full object-cover border-4 border-white shadow-lg -mt-12 print:mt-0 mb-8"
             alt="profile"
           />
         )}
 
-        <div className="grid sm:grid-cols-[1fr_240px] gap-10 pb-12">
-          <div>
+        {/* CSS grid, like flex, doesn't fragment reliably across printed
+            pages — a grid item just gets pushed whole to the next page
+            when it doesn't fit, instead of flowing normally (this is what
+            left page 2 entirely blank here, confirmed by generating and
+            measuring actual PDF output — same root cause already fixed in
+            ModernTemplate/PortfolioTemplate). print:block cancels grid for
+            print; the skills/tools/languages column becomes a
+            print:float-right (out of flow, but still in normal DOM/paint
+            order — unlike position:absolute, which would reorder it ahead
+            of Experience/Projects in the PDF's text stream, backwards for
+            ATS parsing), and the main column gets print:pr-[280px] to
+            reserve the same gutter so it flows as ordinary paginating
+            content instead of an unbreakable grid item. */}
+        <div className="grid sm:grid-cols-[1fr_240px] print:block gap-10 pb-12">
+          <div className="print:pr-[280px]">
             {(data.sectionOrder?.length
               ? data.sectionOrder
               : DEFAULT_SECTION_ORDER
@@ -196,7 +215,7 @@ const BoldTemplate = ({ data, imageUrl }) => {
             })}
           </div>
 
-          <div className="space-y-8">
+          <div className="space-y-8 print:float-right print:w-[240px]">
             {[
               { label: "Skills", items: skills, color: "bg-coral" },
               { label: "Tools", items: tools, color: "bg-gold" },
@@ -211,7 +230,7 @@ const BoldTemplate = ({ data, imageUrl }) => {
                     <ul className="space-y-2">
                       {items.filter(Boolean).map((item, i) => (
                         <li
-                          key={i}
+                          key={i} data-print-entry
                           className="flex items-center gap-2 font-body text-sm text-ink/70"
                         >
                           <span className={`w-1.5 h-1.5 rounded-full ${color}`} />

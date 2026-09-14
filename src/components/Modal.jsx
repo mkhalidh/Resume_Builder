@@ -24,7 +24,7 @@ const Modal = ({ open, onClose, title, children, maxWidth = "max-w-lg" }) => {
 
   return createPortal(
     <div
-      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm"
+      className="print:hidden fixed inset-0 z-[100] flex items-center justify-center p-4 bg-ink/50 backdrop-blur-sm"
       onClick={onClose}
     >
       <div

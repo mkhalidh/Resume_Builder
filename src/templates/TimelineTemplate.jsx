@@ -14,7 +14,7 @@ const TimelineSection = ({ title, items, renderItem }) => {
       </h2>
       <div className="relative pl-6 border-l-2 border-jade-100 space-y-8">
         {filtered.map((item, i) => (
-          <div key={i} className="relative">
+          <div key={i} data-print-entry className="relative">
             <span className="absolute -left-[27px] top-1 w-3 h-3 rounded-full bg-jade border-2 border-white ring-2 ring-jade-100" />
             {renderItem(item)}
           </div>
@@ -35,7 +35,7 @@ const TagGroup = ({ label, items }) => {
       <div className="flex flex-wrap justify-center gap-2">
         {list.map((tag, i) => (
           <span
-            key={i}
+            key={i} data-print-entry
             className="inline-block font-body text-xs text-jade bg-jade-50 rounded-full px-3 h-7 leading-7"
           >
             {tag}

@@ -15,7 +15,7 @@ const ExperienceSection = ({ data }) => (
       {data.experiences?.map(
         (exp, i) =>
           (exp.mainHeading || exp.companyName) && (
-            <div key={i} className="text-sm leading-snug">
+            <div key={i} data-print-entry className="text-sm leading-snug">
               <p className="font-semibold">
                 {exp.mainHeading}
                 {exp.companyName ? ` — ${exp.companyName}` : ""}
@@ -40,7 +40,7 @@ const ProjectsSection = ({ data }) => (
       {data.projects?.map(
         (project, i) =>
           project.mainHeading && (
-            <div key={i} className="text-sm leading-snug">
+            <div key={i} data-print-entry className="text-sm leading-snug">
               <p className="font-semibold">
                 {project.mainHeading}
                 {project.date ? ` (${project.date})` : ""}
@@ -67,7 +67,7 @@ const EducationSection = ({ data }) => (
       {data.education?.map(
         (edu, i) =>
           (edu.mainHeading || edu.schoolName) && (
-            <p key={i} className="text-sm">
+            <p key={i} data-print-entry className="text-sm">
               <span className="font-semibold">{edu.schoolName}</span>
               {edu.mainHeading ? ` — ${edu.mainHeading}` : ""}
               {edu.date ? ` (${edu.date})` : ""}
@@ -89,7 +89,7 @@ const CertificationsSection = ({ data }) => {
         {data.certifications.map(
           (cert, i) =>
             cert.mainHeading && (
-              <p key={i} className="text-sm">
+              <p key={i} data-print-entry className="text-sm">
                 <span className="font-semibold">{cert.mainHeading}</span>
                 {cert.issuer ? ` — ${cert.issuer}` : ""}
                 {cert.date ? ` (${cert.date})` : ""}

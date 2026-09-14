@@ -32,7 +32,7 @@ const TagList = ({ items, dark }) => {
     <div className="flex flex-wrap gap-2">
       {list.map((item, i) => (
         <span
-          key={i}
+          key={i} data-print-entry
           className={`inline-block font-body text-xs px-3 h-7 leading-7 rounded-full border ${
             dark
               ? "border-white/15 text-white/75"
@@ -56,7 +56,7 @@ const ExperienceList = ({ data, heading, muted, body }) => (
     {data.experiences?.map(
       (exp, i) =>
         (exp.mainHeading || exp.companyName) && (
-          <div key={i}>
+          <div key={i} data-print-entry>
             {exp.date && (
               <p className={`font-body text-[10px] uppercase tracking-wider ${muted} mb-1`}>
                 {exp.date}
@@ -86,7 +86,7 @@ const ProjectsList = ({ data, heading, muted, body, dark }) => (
     {data.projects?.map(
       (project, i) =>
         project.mainHeading && (
-          <div key={i}>
+          <div key={i} data-print-entry>
             {project.date && (
               <p className={`font-body text-[10px] uppercase tracking-wider ${muted} mb-1`}>
                 {project.date}
@@ -117,7 +117,7 @@ const EducationList = ({ data, heading, muted }) => (
     {data.education?.map(
       (edu, i) =>
         (edu.mainHeading || edu.schoolName) && (
-          <div key={i}>
+          <div key={i} data-print-entry>
             {edu.date && (
               <p className={`font-body text-[10px] uppercase tracking-wider ${muted} mb-1`}>
                 {edu.date}
@@ -142,7 +142,7 @@ const CertificationsList = ({ data, heading, muted }) => (
     {data.certifications?.map(
       (cert, i) =>
         cert.mainHeading && (
-          <div key={i}>
+          <div key={i} data-print-entry>
             {cert.date && (
               <p className={`font-body text-[10px] uppercase tracking-wider ${muted} mb-1`}>
                 {cert.date}
@@ -229,8 +229,24 @@ const EditorialBase = ({ data, imageUrl, dark }) => {
         </div>
       </div>
 
-      <div className="grid sm:grid-cols-2 gap-10 md:gap-16">
-        <div className="space-y-10">
+      {/* CSS grid, like flex, doesn't fragment reliably across printed
+          pages — a grid item just gets pushed whole to the next page when
+          it doesn't fit, instead of flowing normally (same root cause
+          already fixed in ModernTemplate/PortfolioTemplate/BoldTemplate,
+          confirmed there by generating and measuring actual PDF output).
+          print:block cancels grid for print; the skills/tools/languages
+          column becomes a print:float-right (out of flow, but still in
+          normal DOM/paint order — unlike position:absolute, which would
+          reorder it ahead of Experience/Projects in the PDF's text
+          stream, backwards for ATS parsing), and the long-content column
+          gets matching print:pr-* to reserve the same gutter so it flows
+          as ordinary paginating content instead of an unbreakable grid
+          item. The page background itself is set on the true root
+          element above, not here, so it already continues correctly
+          across pages without needing the faux-columns trick used where
+          the two sides have different colors. */}
+      <div className="grid sm:grid-cols-2 print:block gap-10 md:gap-16">
+        <div className="space-y-10 print:pr-[420px]">
           {visibleOrder.map((key, i) => {
             const Component = SECTION_COMPONENTS[key];
             if (!Component) return null;
@@ -247,7 +263,7 @@ const EditorialBase = ({ data, imageUrl, dark }) => {
           })}
         </div>
 
-        <div className="space-y-10">
+        <div className="space-y-10 print:float-right print:w-[354px]">
           <div>
             <SectionLabel
               label="Skills"

@@ -27,7 +27,7 @@ const ConsentBanner = () => {
   if (!visible) return null;
 
   return (
-    <div className="fixed bottom-0 inset-x-0 z-[60] bg-ink text-white px-6 py-4">
+    <div className="print:hidden fixed bottom-0 inset-x-0 z-[60] bg-ink text-white px-6 py-4">
       <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center gap-4 justify-between">
         <p className="font-body text-white/70 text-sm text-center sm:text-left">
           We use core analytics cookies to see how the site is used.

@@ -84,7 +84,7 @@ const SiteHeader = () => {
   }, [blogMenuOpen, sourceMenuOpen]);
 
   return (
-    <header className="sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-black/5">
+    <header className="print:hidden sticky top-0 z-50 bg-surface/80 backdrop-blur-md border-b border-black/5">
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 shrink-0">
           <span className="w-8 h-8 rounded-lg bg-jade flex items-center justify-center">
